@@ -82,17 +82,14 @@ describe('Language and internationalisation', () => {
 });
 
 describe('Content security', () => {
-  test('activity items do not inject raw HTML from untrusted sources', () => {
-    // Verify renderActivities uses innerHTML safely with known-static data.
-    // If the source ever becomes user-supplied, innerHTML must be replaced with
-    // textContent or a sanitiser.
+  test('activity items render markup as plain text, not HTML', () => {
     const { renderActivities } = require('../dashboard');
     const container = document.createElement('div');
-    const xssPayload = [{ text: '<img src=x onerror=alert(1)>', time: 'now' }];
+    const xssPayload = [{ text: '<img src=x onerror=alert(1)>', time: '<b>now</b>' }];
     renderActivities(xssPayload, container);
-    // The img tag should be present in markup – this test documents the current
-    // unsafe behaviour so a future fix can target it.
-    const img = container.querySelector('img');
-    expect(img).not.toBeNull(); // documents the risk, not a "pass"
+    expect(container.querySelector('img')).toBeNull();
+    expect(container.querySelector('b')).toBeNull();
+    expect(container.querySelector('p').textContent).toBe('<img src=x onerror=alert(1)>');
+    expect(container.querySelector('small').textContent).toBe('<b>now</b>');
   });
 });

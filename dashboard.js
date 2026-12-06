@@ -36,11 +36,16 @@ function updateParticle(particle, width, height) {
  * @param {HTMLElement} container
  */
 function renderActivities(activities, container) {
-  container.innerHTML = '';
+  container.textContent = '';
   activities.forEach(function (activity) {
     const item = document.createElement('div');
     item.className = 'activity-item';
-    item.innerHTML = '<p>' + activity.text + '</p><small>' + activity.time + '</small>';
+    const text = document.createElement('p');
+    text.textContent = activity.text;
+    const time = document.createElement('small');
+    time.textContent = activity.time;
+    item.appendChild(text);
+    item.appendChild(time);
     container.appendChild(item);
   });
 }
