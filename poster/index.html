@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ESN AI STUDIO | Viral Video Motion Poster</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --red: #ff2433;
+            --red-deep: #9b0710;
+            --ember: #ff7a18;
+            --ink: #03050a;
+            --ice: #f8fbff;
+            --muted: rgba(248, 251, 255, 0.72);
+            --line: rgba(255, 255, 255, 0.22);
+        }
+        body {
+            min-height: 100vh;
+            display: grid;
+            place-items: center;
+            background:
+                radial-gradient(circle at 50% 18%, rgba(255, 36, 51, 0.34), transparent 32%),
+                linear-gradient(145deg, #06070d 0%, #080914 38%, #210006 100%);
+            font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+            overflow: hidden;
+            color: var(--ice);
+        }
+        .poster {
+            position: relative;
+            width: min(100vw, 56.25vh);
+            height: min(177.78vw, 100vh);
+            max-width: 1080px;
+            max-height: 1920px;
+            aspect-ratio: 9 / 16;
+            overflow: hidden;
+            isolation: isolate;
+            background:
+                radial-gradient(circle at 50% 30%, rgba(255, 40, 55, 0.4), transparent 27%),
+                radial-gradient(circle at 18% 10%, rgba(66, 214, 255, 0.2), transparent 20%),
+                linear-gradient(180deg, #08111f 0%, #0b0910 44%, #020204 100%);
+            box-shadow: 0 35px 120px rgba(0, 0, 0, 0.72);
+        }
+        .poster::before {
+            content: "";
+            position: absolute;
+            inset: -18%;
+            background:
+                linear-gradient(115deg, transparent 0 44%, rgba(255,255,255,0.14) 45%, transparent 47% 100%),
+                repeating-linear-gradient(90deg, rgba(255,255,255,0.035) 0 1px, transparent 1px 55px),
+                repeating-linear-gradient(0deg, rgba(255,255,255,0.025) 0 1px, transparent 1px 70px);
+            transform: perspective(900px) rotateX(58deg) translateY(-21%);
+            animation: gridFlow 8s linear infinite;
+            z-index: -3;
+        }
+        .poster::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            background:
+                radial-gradient(circle at center, transparent 48%, rgba(0,0,0,0.55) 100%),
+                linear-gradient(180deg, transparent 0 68%, rgba(0,0,0,0.9) 91% 100%);
+            z-index: 8;
+        }
+        .top-logo {
+            position: absolute;
+            top: 3.2%;
+            right: 5.2%;
+            z-index: 15;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 9px 11px 9px 9px;
+            border: 1px solid rgba(255,255,255,0.22);
+            border-radius: 999px;
+            background: rgba(6, 9, 18, 0.58);
+            backdrop-filter: blur(16px);
+            box-shadow: 0 0 34px rgba(255, 36, 51, 0.26);
+        }
+        .logo-mark {
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            display: grid;
+            place-items: center;
+            font-weight: 1000;
+            font-size: 11px;
+            letter-spacing: -0.08em;
+            color: #071017;
+            background: conic-gradient(from 210deg, #fff, #ffde7a, #ff2433, #78e4ff, #fff);
+            box-shadow: inset 0 0 0 3px rgba(255,255,255,0.76), 0 0 24px rgba(255, 36, 51, 0.45);
+        }
+        .logo-word { font-size: 11px; font-weight: 900; letter-spacing: 0.12em; }
+        .arena {
+            position: absolute;
+            inset: 0 0 38% 0;
+            overflow: hidden;
+        }
+        .light-beam {
+            position: absolute;
+            top: -4%;
+            width: 12%;
+            height: 58%;
+            border-radius: 999px;
+            background: linear-gradient(180deg, rgba(137,232,255,0), rgba(137,232,255,0.52), rgba(255,255,255,0));
+            filter: blur(4px);
+            opacity: 0.75;
+            animation: beamPulse 3.8s ease-in-out infinite;
+        }
+        .light-beam.left { left: 7%; transform: rotate(14deg); }
+        .light-beam.right { right: 7%; transform: rotate(-14deg); animation-delay: -1.5s; }
+        .play-core {
+            position: absolute;
+            left: 50%;
+            top: 26%;
+            width: 70%;
+            aspect-ratio: 1.42;
+            transform: translate(-50%, -50%);
+            border-radius: 22% / 32%;
+            background:
+                radial-gradient(circle at 50% 48%, rgba(255,255,255,0.15), transparent 26%),
+                linear-gradient(180deg, #ff3948, #bd0712 48%, #5d0007);
+            box-shadow:
+                0 0 45px rgba(255, 32, 44, 0.9),
+                0 0 110px rgba(255, 32, 44, 0.62),
+                inset 0 12px 28px rgba(255,255,255,0.18),
+                inset 0 -30px 52px rgba(0,0,0,0.35);
+            animation: impactFloat 4s ease-in-out infinite;
+        }
+        .play-core::before {
+            content: "";
+            position: absolute;
+            left: 40%;
+            top: 27%;
+            width: 26%;
+            height: 46%;
+            clip-path: polygon(0 0, 100% 50%, 0 100%);
+            background: linear-gradient(90deg, #fff7e3, #fff);
+            filter: drop-shadow(0 0 26px rgba(255, 236, 178, 0.9));
+        }
+        .play-core::after {
+            content: "";
+            position: absolute;
+            inset: -22%;
+            background: radial-gradient(circle, rgba(255,255,255,0.28), transparent 52%);
+            mix-blend-mode: screen;
+            animation: shock 2.8s ease-out infinite;
+        }
+        .shard {
+            position: absolute;
+            width: var(--s);
+            height: calc(var(--s) * 0.65);
+            left: var(--x);
+            top: var(--y);
+            clip-path: polygon(10% 0, 100% 25%, 70% 100%, 0 70%);
+            background: linear-gradient(135deg, rgba(255,255,255,0.75), rgba(255,36,51,0.9) 45%, rgba(0,0,0,0.7));
+            filter: blur(0.2px) drop-shadow(0 0 14px rgba(255, 39, 51, 0.6));
+            transform: rotate(var(--r));
+            animation: shardDrift var(--d) ease-in-out infinite alternate;
+            opacity: 0.8;
+        }
+        .copy-panel {
+            position: absolute;
+            left: 5.2%;
+            right: 5.2%;
+            bottom: 3.7%;
+            z-index: 12;
+            display: grid;
+            gap: 18px;
+            padding: 22px 20px 20px;
+            border: 1px solid rgba(255,255,255,0.16);
+            border-radius: 30px;
+            background: linear-gradient(180deg, rgba(3,5,10,0.58), rgba(3,5,10,0.92));
+            backdrop-filter: blur(18px);
+            box-shadow: 0 -20px 80px rgba(0,0,0,0.58), inset 0 1px 0 rgba(255,255,255,0.12);
+        }
+        .avatar-rail {
+            display: grid;
+            grid-template-columns: 1fr auto 1fr;
+            align-items: center;
+            gap: 12px;
+        }
+        .avatar-rail::before, .avatar-rail::after {
+            content: "";
+            height: 3px;
+            border-radius: 999px;
+            background: linear-gradient(90deg, transparent, #fff 70%, var(--red));
+        }
+        .avatar-rail::after { background: linear-gradient(90deg, var(--red), #fff 30%, transparent); }
+        .avatar {
+            width: 54px;
+            height: 54px;
+            border-radius: 50%;
+            display: grid;
+            place-items: center;
+            border: 3px solid rgba(255,255,255,0.9);
+            background: radial-gradient(circle at 50% 32%, #ffc98a 0 21%, #2b140d 22% 29%, #f2a35b 30% 46%, #161922 47% 100%);
+            box-shadow: 0 0 24px rgba(255,255,255,0.22), 0 0 35px rgba(255,36,51,0.42);
+        }
+        .headline {
+            font-weight: 1000;
+            font-size: clamp(30px, 5.95vh, 64px);
+            line-height: 1.09;
+            letter-spacing: -0.052em;
+            text-align: center;
+            text-wrap: balance;
+            text-shadow: 0 4px 0 rgba(0,0,0,0.35), 0 0 28px rgba(255,36,51,0.25);
+        }
+        .headline .alert { color: var(--red); letter-spacing: -0.045em; }
+        .headline .hot { color: #ff2a37; }
+        .headline .white { color: #fff; }
+        .headline .spark { color: #cdd4df; filter: drop-shadow(0 0 10px rgba(255,255,255,0.5)); }
+        .divider {
+            height: 14px;
+            display: grid;
+            place-items: center;
+        }
+        .divider span {
+            width: 68%;
+            height: 4px;
+            border-radius: 999px;
+            background: linear-gradient(90deg, transparent, #fff, transparent);
+            position: relative;
+        }
+        .divider span::before, .divider span::after {
+            content: "";
+            position: absolute;
+            top: 50%;
+            width: 12px;
+            height: 12px;
+            border-top: 4px solid #fff;
+            border-left: 4px solid #fff;
+        }
+        .divider span::before { left: 0; transform: translateY(-50%) rotate(-45deg); }
+        .divider span::after { right: 0; transform: translateY(-50%) rotate(135deg); }
+        .subhead {
+            font-weight: 950;
+            font-size: clamp(25px, 4.65vh, 50px);
+            line-height: 1.15;
+            letter-spacing: -0.044em;
+            text-align: center;
+            color: #fff;
+            text-wrap: balance;
+        }
+        .subhead strong { color: var(--red); }
+        .bottom-brand {
+            display: flex;
+            align-items: end;
+            justify-content: space-between;
+            gap: 14px;
+            padding-top: 2px;
+        }
+        .site {
+            font-size: clamp(12px, 1.5vh, 17px);
+            font-weight: 850;
+            letter-spacing: 0.12em;
+            color: rgba(255,255,255,0.78);
+            text-transform: uppercase;
+        }
+        .tag {
+            font-size: clamp(10px, 1.24vh, 14px);
+            color: rgba(255,255,255,0.55);
+            margin-top: 4px;
+            letter-spacing: 0.08em;
+        }
+        .corner-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 9px 10px;
+            border-radius: 16px;
+            background: rgba(255,255,255,0.08);
+            border: 1px solid rgba(255,255,255,0.14);
+        }
+        .corner-badge .mini { width: 26px; height: 26px; font-size: 8px; }
+        .corner-badge b { font-size: 12px; letter-spacing: 0.1em; white-space: nowrap; }
+        @keyframes gridFlow { to { transform: perspective(900px) rotateX(58deg) translateY(-11%); } }
+        @keyframes beamPulse { 50% { opacity: 1; filter: blur(2px); } }
+        @keyframes impactFloat { 50% { transform: translate(-50%, -52%) scale(1.025); } }
+        @keyframes shock { 0%, 100% { opacity: 0; transform: scale(0.78); } 40% { opacity: 0.9; transform: scale(1.1); } }
+        @keyframes shardDrift { to { transform: translate3d(18px, -24px, 0) rotate(calc(var(--r) + 24deg)); } }
+        @media (max-width: 520px) {
+            .copy-panel { left: 4.3%; right: 4.3%; bottom: 2.8%; gap: 12px; padding: 16px 14px 14px; border-radius: 24px; }
+            .top-logo { top: 2.6%; right: 4.2%; transform: scale(0.88); transform-origin: top right; }
+            .headline { font-size: clamp(22px, min(5.4vh, 7.6vw), 46px); }
+            .subhead { font-size: clamp(18px, min(4.15vh, 6vw), 39px); }
+            .avatar { width: 46px; height: 46px; }
+            .play-core { width: 78%; top: 25%; }
+            .bottom-brand { align-items: center; }
+            .site { letter-spacing: 0.06em; }
+        }
+    </style>
+</head>
+<body>
+    <main class="poster" aria-label="ESN AI Studio motion graphic poster">
+        <div class="top-logo" aria-label="ESN AI logo">
+            <div class="logo-mark">ESN</div>
+            <div class="logo-word">ESN AI</div>
+        </div>
+        <section class="arena" aria-hidden="true">
+            <div class="light-beam left"></div>
+            <div class="light-beam right"></div>
+            <div class="play-core"></div>
+            <i class="shard" style="--x: 10%; --y: 20%; --s: 44px; --r: -28deg; --d: 3.6s"></i>
+            <i class="shard" style="--x: 76%; --y: 15%; --s: 58px; --r: 38deg; --d: 4.4s"></i>
+            <i class="shard" style="--x: 18%; --y: 43%; --s: 35px; --r: 12deg; --d: 3.1s"></i>
+            <i class="shard" style="--x: 70%; --y: 40%; --s: 48px; --r: -9deg; --d: 3.9s"></i>
+            <i class="shard" style="--x: 49%; --y: 9%; --s: 26px; --r: 65deg; --d: 2.9s"></i>
+            <i class="shard" style="--x: 84%; --y: 31%; --s: 30px; --r: -44deg; --d: 3.2s"></i>
+        </section>
+        <section class="copy-panel">
+            <div class="avatar-rail"><div class="avatar" aria-hidden="true"></div></div>
+            <h1 class="headline">
+                <span class="alert">🚨 BREAKING:</span> <span class="white">you can now produce</span>
+                <span class="hot">YouTube</span> <span class="white">videos like</span>
+                <span class="hot">MrBeast’s editors</span> <span class="white">for free.</span>
+            </h1>
+            <div class="divider" aria-hidden="true"><span></span></div>
+            <p class="subhead">Here are <strong>7 AI prompts</strong> that can create <strong>10 viral videos</strong> in <strong>30 minutes</strong>: <span class="spark">↓</span></p>
+            <div class="bottom-brand">
+                <div>
+                    <div class="site">esnaistudio.com</div>
+                    <div class="tag">Powered by ESN AI Studio</div>
+                </div>
+                <div class="corner-badge" aria-label="ESN AI corner logo">
+                    <div class="logo-mark mini">ESN</div>
+                    <b>ESN AI</b>
+                </div>
+            </div>
+        </section>
+    </main>
+</body>
+</html>
